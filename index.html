@@ -213,7 +213,7 @@ const STEPS=p=>[
 <li>Смягчающие: ${A('УК','5.12','УК ст. 5.12')}, ${A('КоАП','14','КоАП ст. 14')}. Давность: ${A('УК','5.16','УК ст. 5.16')}, ${A('КоАП','17','КоАП ст. 17')}.</li></ul>
 <div class="say"><span class="who">Сотруднику</span><p>Прошу назвать статью, часть и пункт, которые вменяются моему подзащитному, и какими доказательствами подтверждается каждый признак состава.</p><button class="cp">Копировать</button></div>`},
 {t:'Итог: освобождение, залог или арест',s:'Что требовать в конце',b:`
-<div class="say"><span class="who">Есть нарушение</span><p>Задержание проведено с нарушением: [нарушение и статья]. На основании ст. 20 ПК требую освободить моего подзащитного. В противном случае будет подана жалоба в Офис Генерального прокурора.</p><button class="cp">Копировать</button></div>
+<div class="say" id="violBox"><span class="who">Есть нарушение</span><p id="violP"></p><span class="ref" id="violN" style="display:block;margin:-2px 0 8px"></span><button class="cp">Копировать</button></div>
 <div class="say"><span class="who">Прошёл час</span><p>С момента задержания прошло более одного часа, мера наказания не избрана. Согласно п. «г» ч. 1 ст. 20 ПК мой подзащитный подлежит освобождению.</p><button class="cp">Копировать</button></div>
 <div class="say"><span class="who">Недопустимое доказательство</span><p>Заявляю, что это доказательство получено с нарушением закона и является недопустимым согласно ст. 12 ПК. Прошу не использовать его.</p><button class="cp">Копировать</button></div>
 <div class="say"><span class="who">Залог (КоАП, 10–40 суток)</span><p>Моему подзащитному назначено [N] суток по ст. [__] КоАП. Согласно ст. 34 ПК и ст. 12.1 КоАП прошу оформить выпуск под залог. Сумма: [N × 450]$.</p><button class="cp">Копировать</button></div>
@@ -232,7 +232,13 @@ const renderCall=()=>{const p=me();
  $('#v-vyzov').innerHTML='<h2>План на вызове</h2>'+STEPS(p).map((s,i)=>`<details class="card"${i===0?' open':''}><summary><span class="num">${i+1}</span><span class="sum"><h3>${s.t}</h3><small>${s.s}</small></span></summary><div class="in">${s.b}</div></details>`).join('');
  $('#chk').innerHTML=CH.map((c,i)=>`<label><input type="checkbox" id="c${i}"><span>${c[0]} <span class="ref">${c[1]}</span></span></label>`).join('');
  $('#chkCopy').onclick=()=>{const l=CH.filter((c,i)=>$('#c'+i).checked).map(c=>'— '+c[0]+' ('+c[1]+')');copy(l.length?'Зафиксированы нарушения:\n'+l.join('\n'):'Нарушений не отмечено')};
- $('#chkReset').onclick=()=>$$('#chk input').forEach(i=>i.checked=false);
+ const viol=()=>{const l=CH.filter((c,i)=>$('#c'+i).checked).map(c=>c[0].charAt(0).toLowerCase()+c[0].slice(1)+' ('+c[1]+')');
+  $('#violP').textContent=(l.length?(l.length>1?'Задержание проведено с нарушениями: ':'Задержание проведено с нарушением: ')+l.join('; '):'Задержание проведено с нарушением: [отметь нарушения в чек-листе, шаг 6]')+'. На основании ст. 20 ПК требую освободить моего подзащитного. В противном случае будет подана жалоба в Офис Генерального прокурора.';
+  $('#violN').textContent=l.length?'Нарушения подставлены из чек-листа: '+l.length:'Отметь нарушения в чек-листе (шаг 6) — они подставятся сюда.';
+  $('#violBox').style.outline=l.length?'2px solid var(--bad)':''};
+ $('#chk').addEventListener('change',viol);
+ $('#chkReset').onclick=()=>{$$('#chk input').forEach(i=>i.checked=false);viol()};
+ viol();
  const calc=()=>{const d=parseInt($('#days').value,10)||0;$('#sum').textContent=(d*450).toLocaleString('ru-RU')+'$';$('#sumN').innerHTML=d<10||d>40?'<b style="color:var(--bad)">Залог возможен только при сроке от 10 до 40 суток и только по КоАП.</b>':'Можно под залог, если статья из КоАП. '+A('КоАП','12.1','КоАП ст. 12.1')};
  $('#days').addEventListener('input',calc);calc();
 };
@@ -514,7 +520,7 @@ const show=()=>{let v=location.hash.slice(1);if(!['vyzov','voprosy','zakony','do
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));store.s('adv_tab',v)};
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 const renderAll=(laws=true)=>{const n=store.g('adv_name');$('#who').textContent=n?n+(store.g('adv_lic')?' · '+store.g('adv_lic'):''):'';
- const open=$$('#v-vyzov details').map(d=>d.open);renderCall();if(open.length)$$('#v-vyzov details').forEach((d,i)=>d.open=open[i]);
+ const open=$$('#v-vyzov details').map(d=>d.open),ck=$$('#chk input').map(i=>i.checked);renderCall();if(open.length)$$('#v-vyzov details').forEach((d,i)=>d.open=open[i]);if(ck.length){$$('#chk input').forEach((i,k)=>i.checked=ck[k]);$('#chk').dispatchEvent(new Event('change'))}
  renderQ();if(laws)renderLaws();renderDocs()};
 if(!location.hash&&store.g('adv_tab'))history.replaceState(null,'','#'+store.g('adv_tab'));
 renderAll();show();
