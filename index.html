@@ -2,559 +2,403 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Шпаргалка адвоката Blaine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<title>Адвокат Blaine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: дежурный рабочий экран — коротко, по делу, со ссылкой на статью
-   IDEA: папка адвоката на вызове: сверху таймеры и шаги, ниже вкладыши по темам
-   PICTURE: живой блок «Вызов на задержание» с таймерами — сам инструмент
-   COLOUR and TYPE: тёмный графит + фирменный оранжевый GTA 5 RP, Rubik + Inter
-   LAYOUT: шапка с профилем и поиском, липкая строка разделов, карточки в колонках */
-:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#121315);--panel:light-dark(#ffffff,#1b1d21);--panel2:light-dark(#efeae4,#23262b);--ink:light-dark(#17181a,#eceae6);--mute:light-dark(#5d5f63,#a3a5aa);--line:light-dark(#ddd6cd,#2e3137);--or:#ff7a00;--or2:light-dark(#c45400,#ffa040);--ok:light-dark(#1f7a3e,#4cc47a);--bad:light-dark(#b3261e,#ff6b5e)}
+/* VOICE: рабочий инструмент адвоката — спокойно, крупно, без украшений
+   IDEA: служебное приложение в кармане: таймеры сверху, четыре вкладки снизу, как у мессенджера
+   PICTURE: сам план действий и поиск по законам — открываются сразу
+   COLOUR and TYPE: бумага и графит, кобальтовый акцент, красный только для нарушений и санкций; Golos Text
+   LAYOUT: узкая колонка до 760px, нижняя панель вкладок, карточки-раскрывашки */
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ee,#111317);--card:light-dark(#ffffff,#1a1d22);--soft:light-dark(#ebe9e3,#23272e);--ink:light-dark(#15171a,#ecebe7);--mute:light-dark(#62656b,#9ea2a9);--line:light-dark(#dedbd3,#2c3038);--ac:light-dark(#1f4fd6,#8aa6ff);--acs:light-dark(#e6ecff,#1f2a4a);--bad:light-dark(#c0261c,#ff7b6e);--bads:light-dark(#fdecea,#3a1f1d);--ok:light-dark(#18794e,#5fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,5vw,46px);font-weight:800}
-h2{font-size:clamp(24px,3vw,30px);font-weight:700;margin-bottom:14px}
-h3{font-size:18px;font-weight:700;margin-bottom:8px}
-a{color:var(--or2)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header{background:#17181a;color:#f1eee9;border-bottom:4px solid var(--or)}
-header .wrap{padding-block:26px 22px;display:grid;gap:18px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end}
-header p{margin:8px 0 0;color:#b9b6b0;max-width:60ch}
-.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.prof label{font-size:13px;color:#b9b6b0;display:grid;gap:3px}
-input,select,textarea{font:16px Inter,sans-serif;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;width:100%}
-header input{background:#24262b;border-color:#3a3d43;color:#f1eee9}
-input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:8px;align-items:center;padding-block:8px}
-.scroll{overflow-x:auto;display:flex;gap:6px;flex:1;scrollbar-width:thin}
-.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:9px 12px;border-radius:999px;background:var(--panel2);font-size:14px;font-weight:600}
-.scroll a:hover{background:var(--or);color:#111}
-#q{max-width:260px;flex:none}
-@media(max-width:900px){#q{max-width:none;flex:1 1 100%;min-height:40px;padding:7px 11px}nav .wrap{flex-wrap:wrap;gap:6px;padding-block:6px}.scroll a{padding:8px 11px;font-size:13px}}
-html{scroll-padding-top:72px}
-section{padding:34px 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
-.card.hot{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
-.card ul,.card ol{margin:6px 0 4px;padding-left:20px}.card li{margin:4px 0}
-.ref{font-size:13px;color:var(--mute);white-space:nowrap}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--panel2);color:var(--or2);white-space:nowrap}
-.warn{border-left:4px solid var(--bad);padding:8px 12px;background:var(--panel2);border-radius:0 8px 8px 0;margin:8px 0}
-.okk{border-left:4px solid var(--ok);padding:8px 12px;background:var(--panel2);border-radius:0 8px 8px 0;margin:8px 0}
-.hero{background:var(--panel);border-bottom:1px solid var(--line)}
-.hero .wrap{padding-block:26px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
-@media(max-width:860px){header .wrap,.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--or);color:#111;font:700 15px Rubik;display:grid;place-items:center}
-.timers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
-.tm{background:var(--panel2);border-radius:12px;padding:12px;display:grid;gap:6px}
-.tm b{font-size:14px;font-weight:600}
-.tm .t{font:800 clamp(30px,4vw,38px) Rubik;font-variant-numeric:tabular-nums;letter-spacing:.5px}
-.tm.run .t{color:var(--or2)}.tm.end .t{color:var(--bad)}
-.tm small{color:var(--mute);font-size:13px;line-height:1.35}
-.row{display:flex;gap:6px;flex-wrap:wrap}
-button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-button.p{background:var(--or);border-color:var(--or);color:#111}
-button:hover{border-color:var(--or)}
-.chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--or)}
-.chk label:has(input:checked){color:var(--bad)}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center}
-.big{font:800 clamp(38px,6vw,56px) Rubik;color:var(--or2);white-space:nowrap;line-height:1}
-pre{white-space:pre-wrap;background:var(--panel2);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0;overflow-x:auto}
-.say{background:var(--panel2);border-radius:10px;padding:10px 12px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.say span{flex:1}
-.say button{flex:none;min-height:36px;padding:0 10px;font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-td.n{white-space:nowrap;font-weight:700;color:var(--or2)}
-.hide{display:none!important}
-#none{padding:20px;color:var(--mute)}
-footer{margin-top:30px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17181a;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:24px;font-weight:800;margin:6px 0 12px}
+h3{font-size:17px;font-weight:700}
+p{margin:6px 0}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+/* верх */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 0 6px}
+.bar b{font-size:17px;font-weight:800;flex:1}
+.bar small{color:var(--mute);font-size:13px}
+.tms{display:flex;gap:6px;overflow-x:auto;padding:0 0 9px;scrollbar-width:none}
+.tms::-webkit-scrollbar{display:none}
+.tm{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 4px 0 12px;height:36px;font:600 13px "Golos Text";color:var(--ink);cursor:pointer}
+.tm i{font-style:normal;font-variant-numeric:tabular-nums;font-weight:800;font-size:14px}
+.tm.run{background:var(--ac);border-color:var(--ac);color:#fff}
+.tm.end{background:var(--bad);border-color:var(--bad);color:#fff}
+.tm .x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;opacity:.55}
+/* вкладки */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0 9px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:600}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:var(--ac)}
+.view{display:none;padding:16px 0 10px}.view.on{display:block}
+/* карточки */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;overflow:hidden}
+.card>.in{padding:14px 15px}
+details.card>summary{list-style:none;cursor:pointer;padding:14px 15px;display:flex;gap:12px;align-items:center}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 auto;flex:none}
+details.card[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.card>.in{padding-top:0}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:800;font-size:14px}
+.sum h3{font-size:16px}.sum small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px}
+ul,ol{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.ref{color:var(--mute);font-size:13px}
+.lk{color:var(--ac);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;font-size:inherit}
+.say{background:var(--soft);border-radius:12px;padding:11px 12px;margin:8px 0;position:relative}
+.say .who{font-size:12px;font-weight:700;color:var(--ac);display:block;margin-bottom:2px}
+.say p{margin:0 0 8px;padding-right:2px}
+.cp{font:600 13px "Golos Text";color:var(--ac);background:var(--card);border:1px solid var(--line);border-radius:9px;min-height:36px;padding:0 12px;cursor:pointer}
+.cp:active{transform:scale(.97)}
+.warn{background:var(--bads);color:var(--ink);border-radius:12px;padding:10px 12px;margin:8px 0}
+.warn b{color:var(--bad)}
+.note{background:var(--acs);border-radius:12px;padding:10px 12px;margin:8px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 13px;height:36px;font:600 13px "Golos Text";cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,textarea{font:16px "Golos Text",sans-serif;width:100%;min-height:46px;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.btn{font:700 14px "Golos Text";min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ac);color:#fff;cursor:pointer}
+.btn.g{background:var(--soft);color:var(--ink)}
+/* вопросы */
+.q{padding:12px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}
+.q p{margin:0 0 4px;font-weight:600}
+.q .why{font-size:13.5px;color:var(--mute);margin-bottom:6px}
+/* законы */
+.sbox{position:sticky;top:96px;z-index:10;background:var(--bg);padding:2px 0 4px}
+.res{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;color:var(--ink);font:inherit;cursor:pointer}
+.res .t{display:flex;gap:8px;align-items:baseline}
+.res .t b{flex:none;color:var(--ac);font-size:14px;white-space:nowrap}
+.res .t span{font-weight:600;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.res .s{font-size:13.5px;color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pen{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--bad);background:var(--bads);border-radius:7px;padding:2px 8px}
+mark{background:light-dark(#fff2a8,#5a4b00);color:inherit;border-radius:3px;padding:0 1px}
+.lawlist .res .t b{min-width:96px}
+/* лист статьи */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}
+.sheet.on{display:flex}
+.sh{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid var(--line);background:var(--card)}
+.sh b{flex:1;font-size:15px}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);font:700 18px "Golos Text";cursor:pointer;flex:none}
+.sb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sb .wrap{padding-top:16px;padding-bottom:40px}
+.art{margin-bottom:22px}
+.art h3{font-size:18px;margin:2px 0 4px}
+.art .c{font-size:12.5px;color:var(--mute)}
+.art .b{white-space:pre-wrap;font-size:15.5px;line-height:1.55;margin-top:8px}
+.art .b .pl{display:block;color:var(--bad);font-weight:600;margin:4px 0}
+.art.cur{background:var(--card);border:1px solid var(--ac);border-radius:14px;padding:12px 14px}
+.sf{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.sf .btn{flex:1}
+/* таблицы */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:600}
+td.n{white-space:nowrap;font-weight:700;color:var(--ac)}
+pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0;max-height:360px;overflow:auto}
+.calc{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.calc input{width:110px;font-size:20px;font-weight:700;text-align:center}
+.big{font-size:40px;font-weight:800;color:var(--ac);white-space:nowrap;line-height:1}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--bad)}
+.chk label:has(input:checked) span{color:var(--bad);font-weight:600}
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prof label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
 .toast.on{opacity:1}
+.empty{color:var(--mute);text-align:center;padding:24px 0}
+@media(min-width:900px){.wrap{max-width:820px}}
+@media(max-width:420px){.prof{grid-template-columns:1fr}h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-@media(max-width:600px){table{font-size:14px}.calc{grid-template-columns:minmax(0,1fr)}.prof{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}}
-.profbox summary{cursor:pointer;font-weight:600;color:#f1eee9;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
-.profbox summary::-webkit-details-marker{display:none}
-.profbox summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(45deg);margin-top:-4px}
-.profbox[open] summary::after{transform:rotate(-135deg);margin-top:4px}
-.profbox[open] summary{margin-bottom:8px}
-.top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;background:var(--or);color:#111;border:0;font:700 20px Rubik;display:none;z-index:8;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.top.on{display:grid;place-items:center}
-@media(max-width:600px){
- html{scroll-padding-top:110px}
- header .wrap{padding-block:18px 14px;gap:10px}
- header p{font-size:14px}
- h1{font-size:28px}h2{font-size:22px}
- section{padding:24px 0 4px}
- .card{padding:14px 14px 12px;border-radius:12px}
- .hero .wrap{padding-block:18px;gap:16px}
- .hero .wrap>div:last-child{order:-1}
- .timers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .tm{padding:10px;gap:4px}.tm b{font-size:13px;line-height:1.25}
- .tm .t{font-size:28px}
- .tm small{display:none}
- .tm .row button{flex:1;padding:0 6px;font-size:13px}
- .tm:last-child{grid-column:1/-1}
- .steps li{padding:9px 0 9px 40px;font-size:15px}
- .steps li::before{width:28px;height:28px;font-size:14px}
- .say{flex-direction:column;gap:8px}.say button{width:100%;min-height:42px}
- pre{font-size:13px;padding:10px;max-height:340px;overflow-y:auto}
- .card>button.p{width:100%}
- .chk .row button{flex:1}
- .big{font-size:44px}
- .ref{white-space:normal}
- footer{padding-bottom:90px}
-}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<header><div class="wrap">
-  <div>
-    <h1>Шпаргалка частного адвоката</h1>
-    <p>GTA 5 RP · сервер Blaine. Что делать на вызове, где искать нарушения, сроки, залог и готовые документы. Статьи сверены с законодательной базой Blaine (редакции окт.–ноя. 2026).</p>
-  </div>
-  <details class="profbox" id="profbox"><summary>Мои данные для шаблонов</summary>
-  <div class="prof" aria-label="Мои данные для шаблонов">
-    <label>Имя Фамилия<input id="p_name" placeholder="John Cox"></label>
-    <label>№ лицензии<input id="p_lic" placeholder="LSA-000"></label>
-    <label>Телефон<input id="p_tel" placeholder="1234567"></label>
-    <label>Почта<input id="p_mail" placeholder="name@sa.com"></label>
-  </div></details>
-</div></header>
-
-<nav><div class="wrap">
-  <div class="scroll">
-    <a href="#vyzov">Вызов</a><a href="#proverka">Нарушения</a><a href="#zalog">Залог</a><a href="#frazy">Фразы</a><a href="#prava">Права и запреты</a><a href="#zapros">Адв. запрос</a><a href="#dogovor">Договор</a><a href="#obzhal">Жалоба и иск</a><a href="#sud">Суд</a><a href="#licenz">Лицензия</a><a href="#otvet">Ответственность</a><a href="#istochniki">Законы</a>
-  </div>
-  <input id="q" type="search" placeholder="Поиск: обыск, маска, залог…" aria-label="Поиск по шпаргалке">
-</div></nav>
-
-<div class="hero" id="vyzov"><div class="wrap">
-  <div>
-    <h2>Вызов на задержание — по шагам</h2>
-    <ol class="steps">
-      <li><b>Принял вызов</b> (звонок задержанного или рация департамента) — едешь сразу. Письменный договор на КПЗ, в блоке оформления Bolingbroke и по вызову в рацию <b>не нужен</b>, хватает устного. <span class="ref">Закон об адв. ст. 9 ч. 3–4</span></li>
-      <li><b>Успей до ареста.</b> Если человека уже посадили — право на адвоката считается реализованным. <span class="ref">ПК ст. 22 «б»</span></li>
-      <li><b>Представься и покажи лицензию</b> по требованию. На задержании может быть только один адвокат. <span class="ref">Закон ст. 4 ч. 1 п. 3; ПК ст. 18</span></li>
-      <li><b>Потребуй причины задержания, доказательства и видеофиксацию</b> — сотрудник обязан дать их незамедлительно. <span class="ref">ПК ст. 23 «б», «в»</span></li>
-      <li><b>Конфиденциальная беседа</b> с подзащитным — до 10 минут, без посторонних. <span class="ref">ПК ст. 22 «д»</span></li>
-      <li><b>Пройди чек-лист нарушений</b> ниже. Нашёл — требуй освобождения по ст. 20 ПК или заявляй ходатайство. <span class="ref">ПК ст. 20, 41–43</span></li>
-      <li><b>Админ-статья на 10–40 суток?</b> Предложи залог (калькулятор ниже). <span class="ref">ПК ст. 34; КоАП ст. 12.1</span></li>
-      <li><b>Не отпустили незаконно</b> — фиксируй всё на видео: жалоба в течение 48 ч. <span class="ref">ПК ст. 9 ч. 4, 45</span></li>
-    </ol>
-  </div>
-  <div>
-    <h3>Таймеры процесса</h3>
-    <div class="timers" id="timers"></div>
-    <p class="ref" style="white-space:normal;margin-top:10px">Пока идёт разбирательство с адвокатом, допрос, обыск или ожидание прокурора — процессуальный час стоит на паузе (ПК ст. 20 ч. 2). Ставь таймер часа на паузу в эти моменты.</p>
-  </div>
+<div class="top"><div class="wrap">
+  <div class="bar"><b>Адвокат · Blaine</b><small id="who"></small></div>
+  <div class="tms" id="tms" aria-label="Таймеры"></div>
 </div></div>
 
 <main class="wrap">
-
-<section id="proverka">
-  <h2>Чек-лист нарушений при задержании</h2>
-  <div class="grid">
-    <div class="card hot chk">
-      <h3>Отметь, что нарушено</h3>
-      <div id="chk"></div>
-      <div class="row" style="margin-top:10px"><button id="chkCopy" class="p">Скопировать нарушения</button><button id="chkReset">Сбросить</button></div>
-    </div>
-    <div class="card">
-      <h3>Когда задержанного обязаны отпустить <span class="ref">ПК ст. 20</span></h3>
-      <ul>
-        <li>подозрение не подтвердилось;</li>
-        <li>за нарушение не предусмотрено наказание;</li>
-        <li>задержали без оснований из ч. 1 ст. 16;</li>
-        <li>прошло больше 1 часа, а мера наказания не избрана.</li>
-      </ul>
-      <h3 style="margin-top:14px">Законные основания задержания <span class="ref">ПК ст. 16</span></h3>
-      <ul>
-        <li>застигнут госслужащим в момент или сразу после;</li>
-        <li>явные следы на нём, одежде, при нём, в жилище;</li>
-        <li>3+ свидетеля (не родственники, знакомые, коллеги);</li>
-        <li>фото или видео нарушения;</li>
-        <li>боло-розыск или федеральный розыск;</li>
-        <li>иное подозрение — только если пытался скрыться или личность не установлена (ч. 2).</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Недопустимые доказательства <span class="ref">ПК ст. 12</span></h3>
-      <ul>
-        <li>всё, что сказал до зачитывания прав (даже на видео);</li>
-        <li>показания «по слухам», догадки, без источника;</li>
-        <li>улики, добытые незаконно: обыск авто без ордера и без оснований ст. 30, изъятие у неприкосновенного без снятия неприкосновенности.</li>
-      </ul>
-      <div class="okk">Все сомнения толкуются в пользу обвиняемого, приговор не может строиться на предположениях. <span class="ref">ПК ст. 6</span></div>
-      <div class="warn">Исключение: автоматическая запись боло-розыска сама доказывает вину — тут невиновность доказывает задержанный (например, своим видео; сотрудник обязан его посмотреть). <span class="ref">ПК ст. 6, 23 «г»</span></div>
-    </div>
-    <div class="card">
-      <h3>Миранда — точный текст <span class="ref">ПК ст. 17 ч. 3</span></h3>
-      <p style="margin:0">«Вы имеете право хранить молчание. Всё, что вы скажете, может и будет использовано против Вас в суде. Вы имеете право на один телефонный звонок. Также Вы имеете право на адвоката. Если вам необходим адвокат, он будет для Вас запрошен. Вы понимаете свои права?»</p>
-      <p class="ref" style="white-space:normal">Зачитывают максимум дважды (второй раз — если не понял), потом предупреждают, что больше не будут.</p>
-      <h3 style="margin-top:12px">Порядок задержания <span class="ref">ПК ст. 17 ч. 1</span></h3>
-      <p style="margin:0">Наручники → удостоверение/жетон → первичный обыск → основания + Миранда → доставка → идентификация, проверка на госслужбу → права (звонок, адвокат) → следственные действия → КПЗ.</p>
-    </div>
-    <div class="card">
-      <h3>Обыски</h3>
-      <ul>
-        <li><b>Личный обыск</b> — только при задержании/аресте, при подозрении на запрещённое на территории госоргана, при весомом подозрении на боло-розыск. Иные требования досмотра незаконны. <span class="ref">ПК ст. 29</span></li>
-        <li><b>Авто без ордера</b> — только: погоня; у подозреваемого нашли оружие/патроны/спецсредства/наркотики; авто в ориентировке; нет учёта/номера не совпадают; рыболовные зоны; NG на своих объектах и в 1 км от Форта Занкудо. <span class="ref">ПК ст. 30</span></li>
-        <li><b>Жилище</b> — осмотр с согласия или по судебному акту; обыск — ордер суда или ГП/замов. Гараж — ордер суда, ГП или зама. <span class="ref">ПК ст. 4</span></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Особые случаи</h3>
-      <ul>
-        <li><b>Задержан госслужащий</b> — вызывают руководство и прокурора ОГП, время стоит до 15 мин (после ответа прокурора — до 10 мин на приезд). Не приехали за 15 мин — отпускают. Решение о мере принимает прокурор. <span class="ref">ПК ст. 19</span></li>
-        <li><b>Маска</b> — снять требуют только по основаниям ст. 16.1; сотрудник обязан представиться и объяснить причину. После проверки маску можно надеть снова. <span class="ref">ПК ст. 16.1</span></li>
-        <li><b>Гражданское задержание</b> — до 30 мин, объяснить причину, вызвать полицию. Госслужащих при исполнении гражданские задерживать не могут. <span class="ref">ПК ст. 21</span></li>
-        <li><b>Истёк срок давности</b> — задерживать нельзя. <span class="ref">ПК ст. 16 ч. 5</span></li>
-        <li><b>Видео</b> обязаны вести и хранить 72 ч; после жалобы удалять запрещено. <span class="ref">ПК ст. 32–33</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="zalog">
-  <h2>Залог</h2>
-  <div class="grid">
-    <div class="card hot">
-      <div class="calc">
-        <div>
-          <label for="days" style="font-weight:600">Суток КПЗ по КоАП</label>
-          <input id="days" type="number" min="1" max="60" value="20" inputmode="numeric">
-          <p class="ref" style="white-space:normal">1 сутки = 450$ (1 минута = 450$)</p>
-        </div>
-        <div><div class="big" id="sum">9 000$</div><div id="sumNote" style="margin-top:6px"></div></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Правила залога</h3>
-      <ul>
-        <li>Выпускать под залог могут только адвокаты коллегии (частные адвокаты в неё входят). <span class="ref">ПК ст. 34 ч. 1; Устав п. 1.4</span></li>
-        <li>Только по <b>административным</b> статьям со сроком КПЗ <b>от 10 до 40 суток</b>. По УК залога нет. <span class="ref">ПК ст. 34 ч. 2</span></li>
-        <li>Сумма: сутки × 450$, минимум 4 500$ (10 суток). <span class="ref">КоАП ст. 12.1</span></li>
-        <li>Чрезмерный залог запрещён Конституцией. <span class="ref">Поправка 8</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="frazy">
-  <h2>Готовые фразы</h2>
-  <p class="ref" style="white-space:normal">Подставляются твои данные из шапки. Кнопка копирует текст.</p>
-  <div class="grid" id="phrases"></div>
-</section>
-
-<section id="prava">
-  <h2>Права и запреты адвоката</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Ты вправе <span class="ref">Закон ст. 3 ч. 2</span></h3>
-      <ul>
-        <li>собирать сведения, запрашивать справки, видео- и аудиозаписи у органов и организаций — они обязаны выдать;</li>
-        <li>опрашивать людей с их согласия;</li>
-        <li>собирать и представлять доказательства;</li>
-        <li>привлекать специалистов по договору;</li>
-        <li>встречаться с доверителем наедине, в т. ч. под стражей: до 3 раз в сутки, до 1 часа за встречу;</li>
-        <li>фиксировать материалы дела (с соблюдением тайны);</li>
-        <li>круглосуточно находиться на территории КПЗ, не мешая сотрудникам;</li>
-        <li>присутствовать на допросе с клиентом и после него заявлять о нарушениях. <span class="ref">ПК ст. 57 ч. 6</span></li>
-      </ul>
-      <p class="ref" style="white-space:normal">Частный адвокат имеет те же права, обязанности и запреты, что и государственный. <span>Закон ст. 6 ч. 3</span></p>
-    </div>
-    <div class="card">
-      <h3>Тебе нельзя <span class="ref">Закон ст. 3 ч. 3</span></h3>
-      <ul>
-        <li>брать заведомо незаконное поручение;</li>
-        <li>брать дело, если у тебя свой интерес, ты был по нему судьёй, прокурором, экспертом, свидетелем или потерпевшим, родственник ведёт дело, или ты защищаешь человека с противоположными интересами;</li>
-        <li>идти против воли доверителя (кроме самооговора);</li>
-        <li>публично заявлять о его вине, если он её отрицает;</li>
-        <li>разглашать то, что он рассказал, без его согласия;</li>
-        <li><b>отказаться от принятой защиты.</b></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Ты обязан <span class="ref">Закон ст. 4</span></h3>
-      <ul>
-        <li>честно и добросовестно защищать доверителя законными средствами;</li>
-        <li>предъявлять лицензию по требованию;</li>
-        <li>обновлять свои персональные данные (по Уставу — в течение 72 ч).</li>
-      </ul>
-      <h3 style="margin-top:12px">Адвокатская тайна <span class="ref">Закон ст. 5</span></h3>
-      <p style="margin:0">Всё, что связано с помощью доверителю, — тайна. Тебя нельзя вызвать и допросить свидетелем об этом.</p>
-    </div>
-    <div class="card">
-      <h3>Куда пускают адвоката</h3>
-      <table class="stack"><thead><tr><th>Объект</th><th>Доступ</th></tr></thead><tbody>
-        <tr><td>Участки LSPD, LSSD</td><td>Только территория КПЗ</td></tr>
-        <tr><td>Федеральная тюрьма Bolingbroke</td><td>По вызову задержанного или сотрудника, для реализации прав</td></tr>
-        <tr><td>Мэрия округа Блэйн</td><td>Да, частным и госадвокатам</td></tr>
-        <tr><td>Офис FIB, Форт Занкудо, Капитолий</td><td>Нет (только с сопровождением или пропуском)</td></tr>
-      </tbody></table>
-      <p class="ref" style="white-space:normal">УК, перечень охраняемых и режимных объектов</p>
-    </div>
-  </div>
-</section>
-
-<section id="zapros">
-  <h2>Адвокатский запрос</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Как работает <span class="ref">Закон ст. 3.1</span></h3>
-      <ol>
-        <li>Сначала опубликуй запрос на сайте Департамента юстиции в разделе «Адвокатский запрос», с порядковым номером.</li>
-        <li>Потом направь его в орган или организацию.</li>
-        <li>Ответ — <b>в течение 1 календарного дня</b>.</li>
-        <li>С момента получения запроса запрошенные записи нельзя уничтожать — срок их хранения останавливается.</li>
-        <li>Не их компетенция — должны вернуть запрос в течение 3 дней.</li>
-      </ol>
-      <p style="margin:0">Отказать могут, только если сведений нет или ты просишь разъяснить закон/дать правовую позицию.</p>
-      <div class="warn">Неисполнение запроса — УК ст. 16.10: гражданам 6–8 лет, госслужащим 9–10 лет или штраф до 50 000$.</div>
-    </div>
-    <div class="card"><h3>Шаблон запроса</h3><pre id="t_zapros"></pre><button class="p" data-copy="t_zapros">Скопировать</button></div>
-  </div>
-</section>
-
-<section id="dogovor">
-  <h2>Договор с клиентом</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Что нужно знать <span class="ref">Закон ст. 9–10</span></h3>
-      <ul>
-        <li>Форма: письменная или устная.</li>
-        <li>Устный договор даёт право помогать только в процессе задержания.</li>
-        <li>Для суда, исков, запросов — нужен письменный.</li>
-        <li>Обязательные условия: кто адвокат, предмет поручения, оплата (или «бесплатно»), ответственность адвоката.</li>
-        <li>Налог на частную практику — 5 000$ в неделю, так что закладывай его в цену. <span class="ref">Закон ст. 6 ч. 1.3</span></li>
-      </ul>
-      <p class="ref" style="white-space:normal">Договоры публикуются в разделе «Соглашения на оказание юридических услуг» (Департамент юстиции на форуме).</p>
-    </div>
-    <div class="card"><h3>Шаблон договора</h3><pre id="t_dog"></pre><button class="p" data-copy="t_dog">Скопировать</button></div>
-  </div>
-</section>
-
-<section id="obzhal">
-  <h2>Жалоба и иск: сроки и куда</h2>
-  <div class="grid">
-    <div class="card hot">
-      <h3>Сроки</h3>
-      <table class="stack"><thead><tr><th>Что</th><th>Срок</th><th>Статья</th></tr></thead><tbody>
-        <tr><td>Иск на действия сотрудника при задержании/аресте</td><td class="n">48 ч</td><td>Закон о суд. системе ст. 37 «б»</td></tr>
-        <tr><td>Обжалование действий госслужащего (общий)</td><td class="n">72 ч</td><td>ПК ст. 9 ч. 4</td></tr>
-        <tr><td>Жалоба в ОГП (Департамент юстиции) — рассмотрение</td><td class="n">1 день (до 3)</td><td>ПК ст. 45 ч. 2</td></tr>
-        <tr><td>Жалоба в Федеральный суд — рассмотрение</td><td class="n">3 дня</td><td>ПК ст. 45 ч. 3</td></tr>
-        <tr><td>Суд решает, принять ли иск</td><td class="n">72 ч</td><td>Закон о суд. системе ст. 36</td></tr>
-        <tr><td>Общий срок рассмотрения дела</td><td class="n">15 раб. дней</td><td>там же</td></tr>
-        <tr><td>Апелляция / кассация</td><td class="n">72 ч</td><td>с публикации решения</td></tr>
-        <tr><td>Ходатайство на следствии, если не решили сразу</td><td class="n">3 суток</td><td>ПК ст. 43</td></tr>
-      </tbody></table>
-      <div class="warn">ПК даёт 72 ч, но суд отказывает в иске по задержанию после 48 ч. Подавай в 48 ч.</div>
-    </div>
-    <div class="card">
-      <h3>Куда идти</h3>
-      <ul>
-        <li><b>Действия полиции, следствия, прокурора</b> → жалоба в ОГП (форум: «Жалобы в прокуратуру») или в Федеральный суд. <span class="ref">ПК ст. 44–45</span></li>
-        <li><b>Иск</b> → отдельная тема в разделе Федерального суда, название «Исковое заявление № N» (следующий номер после последнего).</li>
-        <li><b>Решение Федерального суда</b> → Апелляционный суд → Верховный суд.</li>
-        <li>Пожизненное, смертная казнь, высокопоставленные лица, акты Губернатора/Сената/ГП → Верховный суд.</li>
-      </ul>
-      <div class="warn">Суд не примет иск, если клиент уже подал на помилование или реабилитацию с признанием вины по этому наказанию. <span class="ref">ст. 37 «а»</span></div>
-      <p style="margin:0">Дела частного обвинения (УК 6.4, 6.6, 6.7 ч. 1) можно закрыть примирением сторон до передачи в суд. <span class="ref">ПК ст. 66</span></p>
-    </div>
-    <div class="card"><h3>Жалоба в прокуратуру</h3><pre id="t_zhal"></pre><button class="p" data-copy="t_zhal">Скопировать</button></div>
-    <div class="card"><h3>Исковое заявление (форма Фед. суда)</h3><pre id="t_isk"></pre><button class="p" data-copy="t_isk">Скопировать</button></div>
-  </div>
-</section>
-
-<section id="sud">
-  <h2>Судебное заседание</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Порядок <span class="ref">Регламент суд. заседания</span></h3>
-      <ol>
-        <li>Проверка документов и полномочий представителя.</li>
-        <li>Вступительное слово судьи, разъяснение прав, отводы.</li>
-        <li>Ходатайства сторон.</li>
-        <li>Присяга: «Клянусь говорить правду и ничего кроме правды».</li>
-        <li>Слово: сначала обвинение, потом защита.</li>
-        <li>Подсудимого первой допрашивает защита, истца — обвинение. Свидетелей вызывают сначала обвинение, потом защита; первой спрашивает сторона, которая вызвала.</li>
-        <li>Прения: обвинение → защита. Потом по одной реплике, <b>последняя реплика за защитой</b>.</li>
-        <li>Последнее слово подсудимого → совещание → оглашение (слушают стоя).</li>
-      </ol>
-    </div>
-    <div class="card">
-      <h3>Как себя вести</h3>
-      <ul>
-        <li>Обращение: «Ваша Честь» или «Уважаемый суд», без личных данных судьи. Говорить стоя.</li>
-        <li>Возражение: «Возражаю, Ваша Честь», затем основание. Нельзя на вступительном и заключительном слове.</li>
-        <li>Свидетелей и материалы заявляй ходатайством <b>за 5 часов</b> до заседания.</li>
-        <li>Судья открывает заседание не позже 20 минут от назначенного времени — приходи вовремя.</li>
-        <li>Без маски и шлема, без оружия. Приставы обыскивают всех.</li>
-        <li>В прениях нельзя ссылаться на неисследованные или недопустимые доказательства.</li>
-        <li>Злоупотребление правами после предупреждения = неуважение к суду. <span class="ref">УК 16.1 ч. 4: 4–6 лет или 50 000$</span></li>
-      </ul>
-    </div>
-    <div class="card"><h3>Письменное ходатайство</h3><pre id="t_hod"></pre><button class="p" data-copy="t_hod">Скопировать</button><p class="ref" style="white-space:normal">Должно быть ясно: суд, дело, заявитель и его роль, просьба и основания, паспорт, связь, подпись. <span>Закон о суд. системе ст. 51 ч. 9</span></p></div>
-  </div>
-</section>
-
-<section id="licenz">
-  <h2>Твоя лицензия</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Держи в порядке</h3>
-      <ul>
-        <li>Лицензия действует, только если опубликована на официальном портале штата. <span class="ref">Закон ст. 6 ч. 2</span></li>
-        <li>Налог — 5 000$ в неделю. <span class="ref">ст. 6 ч. 1.3</span></li>
-        <li>Вовремя проходи аккредитацию и продление у руководства коллегии. <span class="ref">Устав п. 2.8.2</span></li>
-        <li>Устроился на госслужбу — сообщи коллегии в течение 24 ч, лицензия замораживается. Разморозка: бесплатная переаттестация + 3 дня вне госслужбы. <span class="ref">ст. 6 ч. 4–4.1</span></li>
-        <li>Лицензию можно приостановить по своему желанию. <span class="ref">Устав п. 2.8.1</span></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>За что аннулируют <span class="ref">Закон ст. 6 ч. 6</span></h3>
-      <ul>
-        <li>нарушение закона об адвокатуре;</li>
-        <li>тебе назначили заключение под стражу (уголовное или админ.);</li>
-        <li>неявка или провал переаттестации;</li>
-        <li>нарушение этики из гл. 7 Устава. <span class="ref">Устав п. 7.5</span></li>
-      </ul>
-      <div class="warn">Этика: вежливо, без мата и провокаций, деловой стиль строгих тонов, без пирсинга и тату на лице, неестественных линз, ненатуральных волос. В рации — чётко и по делу.</div>
-    </div>
-    <div class="card">
-      <h3>Если задержали тебя <span class="ref">Закон ст. 7 ч. 2–4</span></h3>
-      <p style="margin:0">Сотрудник обязан вызвать Офис Генерального прокурора (порядок ст. 19 ПК). Законность задержания и судьбу лицензии решает только ОГП; аннулировать может ОГП или Глава коллегии/заместитель мотивированным решением.</p>
-      <p class="ref" style="white-space:normal">Полная неприкосновенность (без обыска и задержания) по ст. 7 ч. 1 — у государственного адвоката, не у частного.</p>
-    </div>
-  </div>
-</section>
-
-<section id="otvet">
-  <h2>Статьи, которые касаются адвоката</h2>
-  <div class="card">
-    <table class="stack"><thead><tr><th>Статья УК</th><th>Что</th><th>Наказание</th></tr></thead><tbody>
-      <tr><td>16.6</td><td>Фальсификация доказательств защитником</td><td class="n">до 6 лет</td></tr>
-      <tr><td>16.13</td><td>Заведомо ложные показания адвокату или прокурору</td><td>— против того, кто врёт тебе</td></tr>
-      <tr><td>16.2</td><td>Угроза или посягательство на защитника</td><td>— твоя защита</td></tr>
-      <tr><td>16.10 ч. 1 / ч. 2</td><td>Неисполнение адвокатского запроса гражданином / госслужащим</td><td class="n">6–8 / 9–10 лет</td></tr>
-      <tr><td>16.1 ч. 2</td><td>Вмешательство в работу прокурора или следствия</td><td class="n">10 лет</td></tr>
-      <tr><td>16.1 ч. 4</td><td>Неуважение к суду</td><td class="n">4–6 лет или 50 000$</td></tr>
-    </tbody></table>
-    <p class="ref" style="white-space:normal">Конституция: суд обязан дать обвиняемому адвоката по запросу; никто не обязан свидетельствовать против себя и супруга; вмешательство в работу Коллегии адвокатов недопустимо.</p>
-  </div>
-</section>
-
-<section id="istochniki">
-  <h2>Законы на форуме</h2>
-  <div class="grid">
-    <div class="card"><ul>
-      <li><a href="https://forum.gta5rp.com/threads/3364637/">Закон об адвокатуре (ред. 23.10.2026)</a></li>
-      <li><a href="https://forum.gta5rp.com/threads/3364588/">Процессуальный кодекс (ред. 15.11.2026)</a></li>
-      <li><a href="https://forum.gta5rp.com/threads/3364601/">Закон о судебной системе (ред. 23.10.2026)</a></li>
-      <li><a href="https://forum.gta5rp.com/threads/3426628/">Регламент судебного заседания</a></li>
-      <li><a href="https://forum.gta5rp.com/threads/3426638/">Форма искового заявления</a></li>
-    </ul></div>
-    <div class="card"><ul>
-      <li><a href="https://forum.gta5rp.com/threads/3427266/">Устав Коллегии адвокатов (ред. 10.11.2026)</a></li>
-      <li><a href="https://forum.gta5rp.com/threads/3364595/">КоАП (ред. 10.11.2026)</a></li>
-      <li><a href="https://forum.gta5rp.com/threads/3364593/">Уголовный кодекс (ред. 23.10.2026)</a></li>
-      <li><a href="https://forum.gta5rp.com/threads/3364587/">Конституция</a></li>
-      <li><a href="https://forum.gta5rp.com/forums/zakonodatel-naya-baza.2232/">Вся законодательная база Blaine</a></li>
-    </ul></div>
-  </div>
-  <div id="none" class="hide">Ничего не найдено.</div>
-</section>
+  <section class="view" id="v-vyzov"></section>
+  <section class="view" id="v-voprosy"></section>
+  <section class="view" id="v-zakony"></section>
+  <section class="view" id="v-doki"></section>
 </main>
 
-<footer><div class="wrap">Законы меняются: перед важным судом сверяй статью по ссылке. Сверено 29.11.2026.</div></footer>
-<div class="toast" id="toast">Скопировано</div>
-<button class="top" id="top" aria-label="Наверх">↑</button>
+<nav class="tabs"><div class="wrap">
+  <a href="#vyzov" data-v="vyzov"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Вызов</a>
+  <a href="#voprosy" data-v="voprosy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Вопросы</a>
+  <a href="#zakony" data-v="zakony"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 8h14M7 8l-3 6a3 3 0 0 0 6 0zM17 8l-3 6a3 3 0 0 0 6 0zM8 20h8"/></svg>Законы</a>
+  <a href="#doki" data-v="doki"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Документы</a>
+</div></nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="sh"><button class="ib" id="shBack" aria-label="Назад">←</button><b id="shT"></b></div>
+  <div class="sb" id="sb"><div class="wrap" id="sbIn"></div></div>
+  <div class="sf"><button class="btn g" id="shCopy">Копировать статью</button><a class="btn g" id="shLink" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;flex:0 0 auto">Форум</a></div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 {
-const $=s=>document.querySelector(s);
-const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const toast=m=>{const t=$('#toast');t.textContent=m||'Скопировано';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)};
-const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast()}catch(e){toast('Выдели и скопируй вручную')}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={g(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1300)};
+const copy=async x=>{try{await navigator.clipboard.writeText(x);toast('Скопировано')}catch(e){toast('Не удалось скопировать')}};
 
-const P=['name','lic','tel','mail'];
-const prof=()=>{const o={};P.forEach(k=>o[k]=$('#p_'+k).value.trim()||({name:'Имя Фамилия',lic:'№ лицензии',tel:'телефон',mail:'почта'})[k]);return o};
-P.forEach(k=>{const el=$('#p_'+k);el.value=store.get('adv_'+k);el.addEventListener('input',()=>{store.set('adv_'+k,el.value);render()})});
+/* ---------- профиль ---------- */
+const PF=[['name','Имя Фамилия','John Cox'],['lic','№ лицензии','LSA-000'],['tel','Телефон','1234567'],['mail','Почта','name@sa.com']];
+const me=()=>{const o={};PF.forEach(([k,l])=>o[k]=store.g('adv_'+k).trim()||'['+l.toLowerCase()+']');return o};
 
-/* таймеры */
-const TM=[
- {id:'call',n:'Звонок задержанного',s:300,h:'Не дольше 5 минут, при сотруднике. ПК ст. 17 ч. 5'},
- {id:'arr',n:'Приезд адвоката',s:600,h:'10 минут после звонка/ответа в рацию, иначе право считается реализованным. ПК ст. 17 ч. 4.1–4.2'},
- {id:'conf',n:'Конфиденциальная беседа',s:600,h:'До 10 минут. ПК ст. 22 «д»'},
- {id:'hour',n:'Процессуальный час',s:3600,h:'Больше 1 часа без меры наказания — освобождение. ПК ст. 20'},
- {id:'gos',n:'Ожидание прокурора (госслужащий)',s:900,h:'Не ответили за 15 мин — отпускают. ПК ст. 19'}
+/* ---------- таймеры ---------- */
+const TM=[['call','Звонок',300],['arr','Приезд',600],['conf','Беседа',600],['hour','Час',3600],['gos','Прокурор',900]];
+const T={};TM.forEach(([id,,s])=>T[id]={s,left:s,run:false,end:0});
+const f=x=>{x=Math.max(0,Math.ceil(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+$('#tms').innerHTML=TM.map(([id,n])=>`<button class="tm" id="tm-${id}" data-t="${id}" aria-label="Таймер ${n}">${n} <i>${f(T[id].s)}</i><span class="x" data-r="${id}" role="button" aria-label="Сбросить">↺</span></button>`).join('');
+const paintT=id=>{const t=T[id],b=$('#tm-'+id);b.querySelector('i').textContent=f(t.left);b.classList.toggle('run',t.run);b.classList.toggle('end',!t.run&&t.left<=0)};
+$('#tms').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){const t=T[r.dataset.r];t.run=false;t.left=t.s;paintT(r.dataset.r);return}
+ const b=e.target.closest('[data-t]');if(!b)return;const t=T[b.dataset.t];
+ if(t.run){t.left=(t.end-Date.now())/1000;t.run=false;toast('Пауза')}else{if(t.left<=0)t.left=t.s;t.end=Date.now()+t.left*1000;t.run=true}paintT(b.dataset.t)});
+setInterval(()=>{for(const id in T){const t=T[id];if(t.run){t.left=(t.end-Date.now())/1000;if(t.left<=0){t.left=0;t.run=false;toast('Время вышло');try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}}paintT(id)}}},250);
+
+/* ---------- ссылки на статьи ---------- */
+const A=(law,n,txt)=>`<button class="lk" data-law="${law}" data-n="${n}">${txt||law+' ст. '+n}</button>`;
+
+/* ---------- ВЫЗОВ ---------- */
+const STEPS=p=>[
+{t:'Принял вызов',s:'Звонок от задержанного: что спросить и что сказать',b:`
+<ul><li>Узнай: имя и фамилию, где держат (КПЗ LSPD / LSSD / Bolingbroke), какое ведомство, за что, давно ли.</li>
+<li>Звонок задержанному дают не дольше 5 минут — говори коротко. Запусти таймер «Приезд»: у тебя <b>10 минут с конца разговора</b>, иначе право на адвоката считается реализованным. ${A('ПК','17','ПК ст. 17 ч. 4.2')}</li>
+<li>Если человека уже арестовали — право на адвоката считается реализованным. ${A('ПК','22','ПК ст. 22 «б»')}</li></ul>
+<div class="say"><span class="who">Клиенту по телефону</span><p>Слушаю. Назовите имя и фамилию, где вас держат и какое ведомство. Скажите сотруднику: «Мой адвокат выезжает, процессуальное время замораживается по ч. 4.2 ст. 17 ПК». До моего приезда никаких показаний не давайте и ничего не подписывайте. Буду в течение 10 минут.</p><button class="cp">Копировать</button></div>`},
+{t:'Приехал: представься сотруднику',s:'Имя, лицензия, данные сотрудника, время начала',b:`
+<ul><li>На задержании может быть только один адвокат. ${A('ПК','18','ПК ст. 18')}</li>
+<li>Лицензию показываешь по требованию. ${A('Об адвокатуре','4','Закон об адвокатуре ст. 4')}</li>
+<li>Частному адвокату разрешена только территория КПЗ участков. В Bolingbroke — по вызову задержанного или сотрудника.</li></ul>
+<div class="say"><span class="who">Сотруднику</span><p>Добрый день. Частный адвокат ${p.name}, лицензия ${p.lic}. Прибыл к задержанному по его вызову. Назовите, пожалуйста, ваше имя, номер жетона, подразделение и время начала задержания.</p><button class="cp">Копировать</button></div>`},
+{t:'Устный договор с клиентом',s:'Без договора ты не защитник',b:`
+<p>На задержании, в КПЗ и в блоке оформления Bolingbroke хватает <b>устного договора</b>. Он действует только на время задержания. Для суда, жалоб и запросов нужен письменный (шаблон во вкладке «Документы»). ${A('Об адвокатуре','9','Закон ст. 9 ч. 3–4')}</p>
+<div class="say"><span class="who">Клиенту</span><p>${p.name}, частный адвокат, лицензия ${p.lic}. Предлагаю заключить устный договор об оказании юридической помощи на время задержания. Стоимость — [сумма]$, оплата [после / сейчас]. Если согласны, скажите вслух: «Согласен заключить договор с адвокатом ${p.name}».</p><button class="cp">Копировать</button></div>
+<div class="say"><span class="who">После согласия — сотруднику</span><p>Устный договор об оказании юридической помощи заключён, прошу зафиксировать на видео. С этого момента я представляю интересы задержанного.</p><button class="cp">Копировать</button></div>`},
+{t:'Конфиденциальная беседа',s:'До 10 минут наедине. Таймер «Беседа»',b:`
+<div class="say"><span class="who">Сотруднику</span><p>Прошу предоставить конфиденциальную беседу с подзащитным до 10 минут согласно п. «д» ст. 22 ПК. Прошу посторонних отойти.</p><button class="cp">Копировать</button></div>
+<p><b>Что спросить у клиента:</b></p>
+<ol><li>Что произошло — по порядку, с самого начала?</li><li>Ты что-то говорил сотрудникам? Спрашивали о чём-то до того, как зачитали права?</li><li>Права (Миранду) зачитали? Когда?</li><li>Сотрудник показал жетон, назвал причину задержания?</li><li>Тебя или машину обыскивали? Что нашли и изъяли?</li><li>Применяли силу, тайзер? Предупреждали перед этим?</li><li>Давали позвонить?</li><li>У тебя есть своя запись (боди-кам)? Есть свидетели в твою пользу?</li><li>Ты госслужащий? Есть неприкосновенность?</li><li>Ты в маске был? Требовали снять — объяснили почему?</li></ol>
+<div class="note">Пока идёт разбирательство с адвокатом, процессуальный час стоит. ${A('ПК','20','ПК ст. 20 ч. 2')}</div>`},
+{t:'Запроси доказательства и видео',s:'Сотрудник обязан дать сразу',b:`
+<div class="say"><span class="who">Сотруднику</span><p>Прошу разъяснить причины задержания и незамедлительно предоставить всю доказательную базу, в том числе видеофиксацию нарушения и всего процесса задержания, согласно п. «б», «в» ст. 23 ПК.</p><button class="cp">Копировать</button></div>
+<div class="say"><span class="who">Если отказывают</span><p>Фиксирую отказ в предоставлении доказательств адвокату — это нарушение п. «в» ст. 23 ПК. Прошу назвать имя и номер жетона. Видеозапись прошу сохранить: после подачи жалобы её уничтожение запрещено (ч. 2 ст. 33 ПК).</p><button class="cp">Копировать</button></div>
+<div class="say"><span class="who">Если у клиента своё видео (боло-розыск)</span><p>Мой подзащитный заявляет, что у него есть видеозапись, подтверждающая невиновность. Согласно п. «г» ст. 23 ПК вы обязаны её просмотреть.</p><button class="cp">Копировать</button></div>`},
+{t:'Задай вопросы и ищи нарушения',s:'Каверзные вопросы — вкладка «Вопросы»',b:`
+<p>Задавай вопросы по очереди, вежливо, под запись. Каждый ответ — материал для освобождения или жалобы. <a class="lk" href="#voprosy">Открыть вопросы →</a></p>
+<div class="chk" id="chk"></div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="chkCopy">Скопировать нарушения</button><button class="btn g" id="chkReset">Сбросить</button></div>`},
+{t:'Сверь статью и наказание',s:'Та ли статья, та ли часть, в пределах ли санкции',b:`
+<ul><li>Спроси точную статью и часть. Найди её во вкладке «Законы» и сверь санкцию: срок и штраф не могут выходить за её пределы.</li>
+<li>3 и более статьи КоАП за раз — это уже ${A('УК','17.4','УК ст. 17.4')} (до 4 лет или штраф).</li>
+<li>Двойное вменение одного и того же запрещено. ${A('КоАП','18','КоАП ст. 18')}</li>
+<li>Смягчающие: ${A('УК','5.12','УК ст. 5.12')}, ${A('КоАП','14','КоАП ст. 14')}. Давность: ${A('УК','5.16','УК ст. 5.16')}, ${A('КоАП','17','КоАП ст. 17')}.</li></ul>
+<div class="say"><span class="who">Сотруднику</span><p>Прошу назвать статью, часть и пункт, которые вменяются моему подзащитному, и какими доказательствами подтверждается каждый признак состава.</p><button class="cp">Копировать</button></div>`},
+{t:'Итог: освобождение, залог или арест',s:'Что требовать в конце',b:`
+<div class="say"><span class="who">Есть нарушение</span><p>Задержание проведено с нарушением: [нарушение и статья]. На основании ст. 20 ПК требую освободить моего подзащитного. В противном случае будет подана жалоба в Офис Генерального прокурора.</p><button class="cp">Копировать</button></div>
+<div class="say"><span class="who">Прошёл час</span><p>С момента задержания прошло более одного часа, мера наказания не избрана. Согласно п. «г» ч. 1 ст. 20 ПК мой подзащитный подлежит освобождению.</p><button class="cp">Копировать</button></div>
+<div class="say"><span class="who">Недопустимое доказательство</span><p>Заявляю, что это доказательство получено с нарушением закона и является недопустимым согласно ст. 12 ПК. Прошу не использовать его.</p><button class="cp">Копировать</button></div>
+<div class="say"><span class="who">Залог (КоАП, 10–40 суток)</span><p>Моему подзащитному назначено [N] суток по ст. [__] КоАП. Согласно ст. 34 ПК и ст. 12.1 КоАП прошу оформить выпуск под залог. Сумма: [N × 450]$.</p><button class="cp">Копировать</button></div>
+<div class="calc"><input id="days" type="number" inputmode="numeric" min="1" max="60" value="20" aria-label="Суток"><span>суток ×&nbsp;450$ =</span><span class="big" id="sum"></span></div>
+<p id="sumN" class="ref"></p>
+<div class="say"><span class="who">Клиент молчит</span><p>Мой подзащитный пользуется правом хранить молчание (п. «в» ст. 22 ПК). Все вопросы — через адвоката.</p><button class="cp">Копировать</button></div>`},
+{t:'После задержания',s:'Жалоба — в течение 48 часов',b:`
+<ul><li>Сохрани свою запись. Попроси сотрудника не удалять его запись.</li>
+<li>Жалоба в ОГП (форум: «Жалобы в прокуратуру») — рассматривают 1 день (до 3). Или в Федеральный суд — 3 дня. ${A('ПК','45','ПК ст. 45')}</li>
+<li>Иск по задержанию суд не примет позже <b>48 часов</b>. ${A('О суд. системе','37','Закон о суд. системе ст. 37 «б»')}</li>
+<li>Незаконное задержание сотрудником — ${A('УК','16.4','УК ст. 16.4')} (3–5 лет), превышение полномочий — ${A('УК','15.1','УК ст. 15.1')}.</li></ul>
+<p>Шаблоны жалобы и иска — во вкладке «Документы».</p>`}
 ];
-const st={};
-const fmt=x=>{x=Math.max(0,x);const m=Math.floor(x/60),s=x%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s};
-$('#timers').innerHTML=TM.map(t=>`<div class="tm" id="tm_${t.id}"><b>${t.n}</b><div class="t">${fmt(t.s)}</div><div class="row"><button class="p" data-t="${t.id}" data-a="go">Старт</button><button data-t="${t.id}" data-a="rs">Сброс</button></div><small>${t.h}</small></div>`).join('');
-TM.forEach(t=>st[t.id]={left:t.s,run:false,end:0});
-const paint=id=>{const t=st[id],box=$('#tm_'+id);box.querySelector('.t').textContent=fmt(Math.ceil(t.left));box.classList.toggle('run',t.run);box.classList.toggle('end',t.left<=0);box.querySelector('[data-a=go]').textContent=t.run?'Пауза':(t.left<TM.find(x=>x.id===id).s&&t.left>0?'Продолжить':'Старт')};
-$('#timers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.t,t=st[id];
- if(b.dataset.a==='rs'){t.run=false;t.left=TM.find(x=>x.id===id).s}
- else if(t.run){t.left=(t.end-Date.now())/1000;t.run=false}
- else if(t.left>0){t.end=Date.now()+t.left*1000;t.run=true}
- paint(id)});
-setInterval(()=>{for(const id in st){const t=st[id];if(t.run){t.left=(t.end-Date.now())/1000;if(t.left<=0){t.left=0;t.run=false}paint(id)}}},250);
+const CH=[['Нет основания из ч. 1 ст. 16','ПК ст. 16, 20 «в»'],['Не показал жетон / удостоверение','ПК ст. 17 «б»'],['Не объяснил причину задержания','ПК ст. 17 «г»'],['Не зачитал права или спрашивал до них','ПК ст. 17 ч. 3, 12 «а»'],['Не дал звонок','ПК ст. 22 «а»'],['Не вызвал адвоката по требованию','ПК ст. 17 ч. 4.1'],['Не дал адвокату доказательства и видео','ПК ст. 23 «в»'],['Не вёл видеозапись','ПК ст. 23 «а», 32'],['Прошёл час без меры наказания','ПК ст. 20 «г»'],['Обыск авто без ордера и основания','ПК ст. 30, 12 «в»'],['Личный досмотр без основания','ПК ст. 29'],['Госслужащий: не вызвали руководство и ОГП','ПК ст. 19'],['Не дал конфиденциальную беседу','ПК ст. 22 «д»'],['Не посмотрел видео задержанного (боло)','ПК ст. 23 «г»'],['Сила без предупреждения / не по стадиям','ПК ст. 37'],['Унижение, угроза здоровью','ПК ст. 3, 8']];
+const renderCall=()=>{const p=me();
+ $('#v-vyzov').innerHTML='<h2>План на вызове</h2>'+STEPS(p).map((s,i)=>`<details class="card"${i===0?' open':''}><summary><span class="num">${i+1}</span><span class="sum"><h3>${s.t}</h3><small>${s.s}</small></span></summary><div class="in">${s.b}</div></details>`).join('');
+ $('#chk').innerHTML=CH.map((c,i)=>`<label><input type="checkbox" id="c${i}"><span>${c[0]} <span class="ref">${c[1]}</span></span></label>`).join('');
+ $('#chkCopy').onclick=()=>{const l=CH.filter((c,i)=>$('#c'+i).checked).map(c=>'— '+c[0]+' ('+c[1]+')');copy(l.length?'Зафиксированы нарушения:\n'+l.join('\n'):'Нарушений не отмечено')};
+ $('#chkReset').onclick=()=>$$('#chk input').forEach(i=>i.checked=false);
+ const calc=()=>{const d=parseInt($('#days').value,10)||0;$('#sum').textContent=(d*450).toLocaleString('ru-RU')+'$';$('#sumN').innerHTML=d<10||d>40?'<b style="color:var(--bad)">Залог возможен только при сроке от 10 до 40 суток и только по КоАП.</b>':'Можно под залог, если статья из КоАП. '+A('КоАП','12.1','КоАП ст. 12.1')};
+ $('#days').addEventListener('input',calc);calc();
+};
 
-/* чек-лист */
-const CH=[
- ['Нет основания задержания из ст. 16 ч. 1','ПК ст. 16, 20 «в»'],
- ['Не предъявил удостоверение / жетон','ПК ст. 17 ч. 1 «б»'],
- ['Не объяснил основания задержания','ПК ст. 17 ч. 1 «г»'],
- ['Не зачитал Миранду или допрашивал до неё','ПК ст. 17 ч. 3, 12 ч. 2 «а»'],
- ['Не дал звонок (до 5 мин)','ПК ст. 22 «а»'],
- ['Не вызвал адвоката по требованию','ПК ст. 17 ч. 4.1, 22 «б»'],
- ['Не дал адвокату доказательства и видео','ПК ст. 23 «б», «в»'],
- ['Не ведёт видеозапись','ПК ст. 23 «а», 32'],
- ['Прошло больше 1 часа без меры наказания','ПК ст. 20 ч. 1 «г»'],
- ['Обыск авто без ордера и без оснований','ПК ст. 30, 12 ч. 2 «в»'],
- ['Личный досмотр без оснований','ПК ст. 29 ч. 6'],
- ['Госслужащий: не вызвали руководство и ОГП','ПК ст. 19'],
- ['Не дал конфиденциальную беседу (10 мин)','ПК ст. 22 «д»'],
- ['Не посмотрел видео задержанного по боло','ПК ст. 23 «г»'],
- ['Унижение, насилие, угроза здоровью','ПК ст. 3, 8 ч. 4']
+/* ---------- ВОПРОСЫ ---------- */
+const Q=[
+['Основание',[
+ ['По какому именно пункту ч. 1 ст. 16 ПК задержан мой подзащитный — «а», «б», «в», «г» или «д»?','Без законного основания — освобождение. '+A('ПК','20','ПК ст. 20 «в»')],
+ ['Вы лично видели нарушение? Когда, откуда, что именно он сделал?','Пункт «а» — только если застигнут госслужащим в момент или сразу после. '+A('ПК','16')],
+ ['Если основание — свидетели: сколько их и как их зовут? Кем они приходятся задержанному и друг другу?','Нужно 3+ свидетеля, не родственники, не знакомые, не коллеги. '+A('ПК','16','ПК ст. 16 «в»')],
+ ['Свидетель видел сам или знает со слов? Может назвать источник?','Показания по слухам и догадкам недопустимы. '+A('ПК','12','ПК ст. 12 «б»')],
+ ['Боло-розыск: запись выдана автоматически или внесена вручную? Кем, когда и за что?','Полную силу доказательства имеет только автоматическая запись. '+A('ПК','6','ПК ст. 6')],
+ ['Какие «явные следы» нарушения вы нашли? Где это видно на записи?','Пункт «б» требует явных следов на нём, при нём или в жилище. '+A('ПК','16')],
+ ['Если иное подозрение (ч. 2) — он пытался скрыться? Личность была не установлена?','Иначе по ч. 2 задерживать нельзя. '+A('ПК','16')]]],
+['Порядок',[
+ ['Вы предъявили удостоверение или жетон при задержании? Покажите этот момент на видео.',A('ПК','17','ПК ст. 17 «б»')],
+ ['Когда были зачитаны права? Вы задавали вопросы до этого?','Всё сказанное до Миранды — недопустимо, даже на видео. '+A('ПК','12','ПК ст. 12 «а»')],
+ ['Вы объяснили причину задержания до доставки в участок?',A('ПК','17','ПК ст. 17 «г»')],
+ ['Задержанному предоставили звонок? Сколько он длился?',A('ПК','22','ПК ст. 22 «а»')],
+ ['Во сколько началось задержание? Какие периоды вы считаете паузой и на каком основании?','Пауза — только допрос, экспертиза, адвокат, ОГП, обыск имущества, просмотр видео до 10 мин. '+A('ПК','20','ПК ст. 20 ч. 2')],
+ ['Когда задержанный потребовал адвоката — вы сообщили в рацию департамента? Во сколько?',A('ПК','17','ПК ст. 17 ч. 4.1')],
+ ['Вы проверили, не является ли задержанный госслужащим?',A('ПК','17','ПК ст. 17 «е»')]]],
+['Видео',[
+ ['Вы ведёте видеозапись прямо сейчас? Она шла непрерывно с момента пресечения?','Обязаны и сотрудник, и его напарник. '+A('ПК','32','ПК ст. 32 ч. 1')],
+ ['Прошу полную запись: момент нарушения и весь процесс задержания, а не фрагмент.',A('ПК','23','ПК ст. 23 «в»')],
+ ['Почему запись прерывалась? Какое основание из ч. 4 ст. 32 ПК?','Приостановить можно только в двух случаях. '+A('ПК','32')],
+ ['Есть ли запись вашего напарника? Предоставьте её.',A('ПК','32','ПК ст. 32 ч. 1')],
+ ['У подзащитного есть видео невиновности — когда вы его просмотрите?','Обязаны просмотреть при боло-розыске. '+A('ПК','23','ПК ст. 23 «г»')]]],
+['Обыск',[
+ ['На каком основании проведён личный обыск? Какая часть ст. 29 ПК?','В иных случаях досмотр незаконен. '+A('ПК','29','ПК ст. 29 ч. 6')],
+ ['Обыск машины без ордера — какой пункт ст. 30 ПК? Была погоня? Машина в ориентировке?','Без основания улики недопустимы. '+A('ПК','30')+', '+A('ПК','12','ст. 12 «в»')],
+ ['Есть ордер на обыск дома или гаража? Номер, кем выдан?',A('ПК','4','ПК ст. 4')],
+ ['Где на записи момент изъятия? Кто изымал и что именно?','Нет записи изъятия — оспаривай происхождение улики.']]],
+['Статья',[
+ ['Какая статья, часть и пункт? Чем подтверждается каждый признак состава?',A('ПК','13','ПК ст. 13')],
+ ['Почему именно эта часть, а не более мягкая?','Все сомнения — в пользу обвиняемого. '+A('ПК','6','ПК ст. 6 ч. 3')],
+ ['Вы уполномочены назначать это наказание?',A('УК','5.2.1','УК ст. 5.2.1')+', '+A('КоАП','20','КоАП ст. 20')],
+ ['Какие смягчающие обстоятельства вы учли?',A('УК','5.12','УК ст. 5.12')+', '+A('КоАП','14','КоАП ст. 14')],
+ ['Не истёк ли срок давности?',A('ПК','16','ПК ст. 16 ч. 5')+', '+A('КоАП','17','КоАП ст. 17')],
+ ['Не вменяете ли вы одно и то же действие дважды?',A('КоАП','18','КоАП ст. 18')+'; Конституция: нельзя дважды преследовать за одно и то же.']]],
+['Сила',[
+ ['Перед применением силы вы представились и предупредили? Дали время выполнить требование?',A('ПК','37','ПК ст. 37 «б»')],
+ ['Какую стадию силы вы применили и почему пропустили предыдущие?','Стадии — строго по порядку с первой по пятую. '+A('ПК','37')],
+ ['Оказана ли первая помощь после применения силы или тайзера?',A('ПК','37','ПК ст. 37 «д»')],
+ ['Почему задержанный содержится в условиях, угрожающих здоровью?',A('ПК','8','ПК ст. 8 ч. 4')+', '+A('ПК','3','ст. 3')]]],
+['Маска',[
+ ['Вы представились и объяснили основание, прежде чем требовать снять маску?',A('ПК','16.1','ПК ст. 16.1 ч. 2')],
+ ['Какое из оснований ч. 1 ст. 16.1 ПК было у вас?',A('ПК','16.1')]]],
+['Госслужащий',[
+ ['Вы установили, что он госслужащий? Вызвали руководство и прокурора ОГП? Во сколько?','Не приехали за 15 минут — освобождение. '+A('ПК','19','ПК ст. 19')],
+ ['Есть ли у него неприкосновенность? Присутствуют сотрудники USSS или FIB?',A('ПК','18','ПК ст. 18 «д»')+', '+A('О неприкосновенности','2','закон о неприкосновенности')]]],
+['Протокол',[
+ ['Назовите для записи ваше имя, фамилию, номер жетона и подразделение.','Нужно для жалобы.'],
+ ['Прошу зафиксировать в видеозаписи моё заявление о нарушении: [что именно].','По окончании допроса адвокат вправе заявлять о нарушениях. '+A('ПК','57','ПК ст. 57 ч. 6')]]]
 ];
-$('#chk').innerHTML=CH.map((c,i)=>`<label><input type="checkbox" id="c${i}"><span>${c[0]} <span class="ref">${c[1]}</span></span></label>`).join('');
-$('#chkReset').onclick=()=>CH.forEach((c,i)=>$('#c'+i).checked=false);
-$('#chkCopy').onclick=()=>{const l=CH.filter((c,i)=>$('#c'+i).checked).map(c=>'— '+c[0]+' ('+c[1]+')');copy(l.length?'Зафиксированы нарушения:\n'+l.join('\n'):'Нарушений не отмечено')};
+let qCat='Все';
+const renderQ=()=>{
+ const cats=['Все',...Q.map(c=>c[0])];
+ $('#v-voprosy').innerHTML='<h2>Каверзные вопросы</h2><p class="ref">Задавай вежливо, по одному, под запись. Нажми на ссылку статьи, чтобы открыть текст.</p><div class="chips" id="qc">'+cats.map(c=>`<button class="chip${c===qCat?' on':''}" data-c="${c}">${c}</button>`).join('')+'</div>'+
+ Q.filter(c=>qCat==='Все'||c[0]===qCat).map(c=>`<div class="card"><div class="in"><h3>${c[0]}</h3>${c[1].map(q=>`<div class="q"><p>${q[0]}</p><div class="why">${q[1]}</div><button class="cp" data-q>Копировать</button></div>`).join('')}</div></div>`).join('');
+ $('#qc').onclick=e=>{const b=e.target.closest('[data-c]');if(b){qCat=b.dataset.c;renderQ()}};
+};
 
-/* залог */
-const calc=()=>{const d=parseInt($('#days').value,10)||0;$('#sum').textContent=(d*450).toLocaleString('ru-RU')+'$';
- const n=$('#sumNote');if(d<10){n.innerHTML='<span style="color:var(--bad)">Меньше 10 суток — залог невозможен.</span>'}else if(d>40){n.innerHTML='<span style="color:var(--bad)">Больше 40 суток — залог невозможен.</span>'}else{n.innerHTML='<span style="color:var(--ok)">Можно выпустить под залог, если статья из КоАП.</span>'}};
-$('#days').addEventListener('input',calc);calc();
+/* ---------- ЗАКОНЫ ---------- */
+let DB=null,lawF='Все';
+const SIT=[
+ ['Снял наручники, помог сбежать',[['КоАП','47'],['УК','16.16'],['УК','3.5']]],
+ ['Неподчинение сотруднику',[['КоАП','55'],['КоАП','47']]],
+ ['Оскорбил сотрудника',[['КоАП','53'],['КоАП','61']]],
+ ['Напал на сотрудника',[['УК','17.2'],['УК','17.1']]],
+ ['Оружие',[['УК','12.8'],['КоАП','24']]],
+ ['Наркотики',[['КоАП','44'],['УК','13.1'],['УК','13.2'],['УК','13.3']]],
+ ['Угон',[['КоАП','36'],['УК','10.5']]],
+ ['Драка, побои',[['КоАП','45'],['КоАП','21'],['УК','6.6']]],
+ ['Охраняемый объект',[['КоАП','25'],['УК','12.7']]],
+ ['Уклонение от суда',[['УК','16.12']]],
+ ['Три и более КоАП',[['УК','17.4']]],
+ ['Против сотрудника',[['УК','16.4'],['УК','15.1'],['УК','16.6']]]
+];
+const SYN={'отмычк':['вмешательств','побег'],'наручник':['вмешательств','задержан','побег'],'сбежа':['побег'],'убеж':['побег','уклонен'],'маск':['маскиров'],'ствол':['оружи'],'пушк':['оружи'],'нарк':['наркот'],'угна':['угон','завладен'],'избил':['побо','вред'],'драк':['побо','хулиган'],'коп':['сотрудник'],'полицейск':['сотрудник'],'мент':['сотрудник'],'обоз':['оскорб'],'посл':['оскорб'],'бодик':['видео'],'камер':['видео'],'взятк':['взятк'],'тачк':['транспорт','автомоб'],'машин':['транспорт','автомоб']};
+const norm=s=>s.toLowerCase().replace(/ё/g,'е');
+const stem=w=>w.length>5?w.slice(0,Math.max(4,w.length-2)):w;
+const flat=()=>{const r=[];DB.laws.forEach((l,li)=>l.a.forEach((a,ai)=>r.push({li,ai,l,a,ti:norm(a.n+' '+a.h),tx:norm(a.b)})));return r};
+let FLAT=[];
+const pen=b=>{const m=b.split('\n').map(s=>s.trim()).filter(s=>/^[—–-]\s?(от |до |\d|влеч|лиш|штраф|уголов|устн|адм|пожизн|смерт)/i.test(s));return m.slice(0,2).map(s=>s.replace(/^[—–-]\s?/,''))};
+const label=a=>a.n?'ст. '+a.n:'';
+const title=a=>a.h||(a.b.split('\n')[0]||'').slice(0,90);
+const search=q=>{
+ q=norm(q).trim();if(!q)return[];
+ const numM=q.match(/(\d+(?:\.\d+)*)/);
+ const words=q.replace(/[^a-zа-я0-9.\s]/g,' ').split(/\s+/).filter(w=>w&&!/^\d/.test(w)&&w.length>1&&!['ст','статья','за','что','если','будет','на','по','от','при','как','кто','он','она','чел','человек','его','ее','мне','с','и','в'].includes(w));
+ const lawW=words.find(w=>['ук','коап','пк','кодекс'].includes(w));
+ const terms=words.filter(w=>w!==lawW).map(w=>{const s=stem(w);const alt=[s];for(const k in SYN)if(w.startsWith(k)||s.startsWith(k))alt.push(...SYN[k]);return alt});
+ const lawFilter=lawW==='ук'?'УК':lawW==='коап'?'КоАП':lawW==='пк'?'ПК':null;
+ let res=[];
+ for(const r of FLAT){
+  if(lawF!=='Все'&&r.l.s!==lawF)continue;
+  if(lawFilter&&r.l.s!==lawFilter)continue;
+  let sc=0;
+  if(numM&&r.a.n===numM[1])sc+=100;else if(numM&&!terms.length)continue;
+  let all=true,any=0;
+  for(const alt of terms){let hit=0;for(const t of alt){if(r.ti.includes(t))hit=Math.max(hit,6);else if(r.tx.includes(t))hit=Math.max(hit,1+Math.min(3,r.tx.split(t).length-1)/3)}if(hit)any++;else all=false;sc+=hit}
+  if(terms.length&&!any)continue;
+  if(!all)sc*=.35;
+  if(['УК','КоАП','ПК','Об адвокатуре'].includes(r.l.s))sc*=1.25;
+  if(sc>0)res.push([sc,r]);
+ }
+ res.sort((a,b)=>b[0]-a[0]);
+ return {res:res.slice(0,60).map(x=>x[1]),terms:terms.flat()};
+};
+const hl=(s,terms)=>{let h=esc(s);for(const t of [...new Set(terms)].filter(t=>t.length>2).sort((a,b)=>b.length-a.length)){h=h.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[а-яa-z]*)','gi'),'<mark>$1</mark>')}return h};
+const snip=(b,terms)=>{const nb=norm(b);let i=-1;for(const t of terms){i=nb.indexOf(t);if(i>=0)break}const st=Math.max(0,i-60);return (st?'…':'')+b.slice(st,st+180).replace(/\n/g,' ')};
+const resHTML=(r,terms=[])=>{const p=pen(r.a.b);return `<button class="res" data-li="${r.li}" data-ai="${r.ai}"><div class="t"><b>${esc(r.l.s)} ${esc(label(r.a))}</b><span>${hl(title(r.a),terms)}</span></div>${terms.length?`<div class="s">${hl(snip(r.a.b,terms),terms)}</div>`:''}${p.length?`<span class="pen">${esc(p[0].length>130?p[0].slice(0,p[0].lastIndexOf(' ',127))+'…':p[0])}</span>`:''}</button>`};
+const renderLaws=()=>{
+ const v=$('#v-zakony');
+ if(!DB){v.innerHTML='<h2>Законы</h2><p class="empty">Загружаю законы…</p>';return}
+ const MAIN=['Все','УК','КоАП','ПК','Об адвокатуре','Конституция','О суд. системе'];
+ v.innerHTML=`<h2>Законы</h2><div class="sbox"><input id="lq" type="search" placeholder="Что случилось? Например: снял наручники отмычкой" value="${esc(store.g('adv_q'))}" aria-label="Поиск по законам"><div class="chips" id="lf" style="padding-top:8px">${MAIN.map(c=>`<button class="chip${c===lawF?' on':''}" data-f="${c}">${c}</button>`).join('')}</div></div><div id="lr"></div>`;
+ const run=()=>{const q=$('#lq').value;store.s('adv_q',q);const out=$('#lr');
+  if(!q.trim()){out.innerHTML='<h3 style="margin:6px 0 8px">Частые ситуации</h3>'+SIT.map((s,i)=>`<details class="card"><summary><span class="sum"><h3>${s[0]}</h3></span></summary><div class="in">${s[1].map(([l,n])=>{const r=FLAT.find(x=>x.l.s===l&&x.a.n===n);return r?resHTML(r):''}).join('')}</div></details>`).join('')+
+   '<h3 style="margin:18px 0 8px">Все законы Blaine</h3><div class="lawlist">'+DB.laws.map((l,li)=>`<button class="res" data-law-open="${li}"><div class="t"><b>${esc(l.s)}</b><span>${esc(l.t)}</span></div><div class="s">${l.a.length} статей${l.ed?' · ред. '+esc(l.ed):''}</div></button>`).join('')+'</div>';return}
+  const {res,terms}=search(q);
+  out.innerHTML=res.length?`<p class="ref">Найдено: ${res.length}${res.length===60?'+':''}</p>`+res.map(r=>resHTML(r,terms)).join(''):'<p class="empty">Ничего не нашлось. Попробуй другое слово или номер статьи.</p>'};
+ let tmo;$('#lq').addEventListener('input',()=>{clearTimeout(tmo);tmo=setTimeout(run,150)});
+ $('#lf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;lawF=b.dataset.f;$$('#lf .chip').forEach(c=>c.classList.toggle('on',c===b));run()};
+ run();
+};
 
-/* фразы и шаблоны */
-const render=()=>{const p=prof();
- const F=[
-  ['Прибыл на задержание',`Здравствуйте. Частный адвокат ${p.name}, лицензия ${p.lic}. Прибыл для оказания юридической помощи задержанному. Прошу разъяснить основания задержания и предоставить доказательную базу и видеофиксацию задержания согласно ст. 23 Процессуального кодекса.`],
-  ['Конфиденциальная беседа',`Прошу предоставить конфиденциальную беседу с подзащитным длительностью до 10 минут согласно п. «д» ст. 22 Процессуального кодекса. Прошу посторонних отойти.`],
-  ['Требую освобождения',`Задержание проведено с нарушением: [нарушение, статья]. На основании ст. 20 Процессуального кодекса требую освободить моего подзащитного. В противном случае будет подана жалоба в Офис Генерального прокурора.`],
-  ['Час истёк',`С момента задержания прошло более одного часа, мера наказания не избрана. Согласно п. «г» ч. 1 ст. 20 Процессуального кодекса подзащитный подлежит освобождению.`],
-  ['Недопустимое доказательство',`Заявляю, что данное доказательство получено с нарушением закона и является недопустимым согласно ст. 12 Процессуального кодекса. Прошу не учитывать его.`],
-  ['Залог',`Мой подзащитный задержан по статье КоАП на [N] суток. Согласно ст. 34 Процессуального кодекса и ст. 12.1 КоАП прошу оформить выпуск под залог. Сумма: [N × 450]$.`],
-  ['Клиенту перед делом',`Я ваш адвокат ${p.name}. Без меня ничего не подписывайте и не давайте показаний — вы имеете право хранить молчание. Всё, что вы мне скажете, — адвокатская тайна.`]
- ];
- $('#phrases').innerHTML=F.map(f=>`<div class="card"><h3>${f[0]}</h3><div class="say"><span>${f[1]}</span><button data-txt="1">Копировать</button></div></div>`).join('');
- $('#t_zapros').textContent=`АДВОКАТСКИЙ ЗАПРОС № [номер]
+/* лист статьи: показываем весь закон, прокручиваем к статье */
+let shCur=null;
+const openArt=(li,ai)=>{const l=DB.laws[li];shCur={li,ai};
+ $('#shT').textContent=l.s+(ai!=null&&l.a[ai].n?' · ст. '+l.a[ai].n:'');$('#shLink').href=l.u;
+ let chap='';
+ $('#sbIn').innerHTML=`<p class="ref">${esc(l.t)}${l.ed?' · ред. '+esc(l.ed):''}</p>`+l.a.map((a,i)=>{let ch='';if(a.c&&a.c!==chap){chap=a.c;ch=`<div class="c" style="margin:18px 0 6px;font-weight:700">${esc(a.c)}</div>`}
+  const body=esc(a.b).split('\n').map(s=>/^[—–]\s?/.test(s.trim())?`<span class="pl">${s}</span>`:s).join('\n');
+  return ch+`<div class="art${i===ai?' cur':''}" id="a${i}"><h3>${a.n?'Статья '+esc(a.n)+'. ':''}${esc(a.h)}</h3><div class="b">${body}</div></div>`}).join('');
+ $('#sheet').classList.add('on');document.body.style.overflow='hidden';
+ requestAnimationFrame(()=>{const el=ai!=null?$('#a'+ai):null,sb=$('#sb');sb.scrollTop=el?el.getBoundingClientRect().top-sb.getBoundingClientRect().top+sb.scrollTop-12:0});
+ history.pushState({sheet:1},'');
+};
+const closeSheet=()=>{$('#sheet').classList.remove('on');document.body.style.overflow='';shCur=null};
+$('#shBack').onclick=()=>history.back();
+addEventListener('popstate',()=>{if($('#sheet').classList.contains('on'))closeSheet()});
+$('#shCopy').onclick=()=>{if(!shCur)return;const l=DB.laws[shCur.li];
+ const sb=$('#sb'),top=sb.getBoundingClientRect().top+40;let ai=0;
+ $$('#sbIn .art').forEach((el,i)=>{if(el.getBoundingClientRect().top<=top)ai=i});
+ const a=l.a[ai];copy(l.s+(a.n?' ст. '+a.n:'')+'. '+a.h+'\n'+a.b)};
+
+/* ---------- ДОКУМЕНТЫ ---------- */
+const TPL=p=>[
+['Договор (письменный)',`СОГЛАШЕНИЕ ОБ ОКАЗАНИИ ЮРИДИЧЕСКОЙ ПОМОЩИ № [номер]
+г. Лос-Сантос, [дата]
+
+Исполнитель (поверенный): частный адвокат ${p.name}, лицензия ${p.lic}.
+Доверитель: [Имя Фамилия], паспорт [номер], телефон [номер].
+
+1. Предмет поручения: [защита по делу / представление интересов в суде по иску № … / консультация].
+2. Вознаграждение: [сумма]$, оплата [до / после] оказания помощи. Либо: помощь оказывается бесплатно.
+3. Срок действия: [до окончания дела / до даты].
+4. Ответственность адвоката: добросовестное исполнение поручения всеми законными средствами, соблюдение адвокатской тайны.
+5. Доверитель обязуется предоставлять правдивые сведения и материалы по делу.
+
+Основание: ст. 9–10 Закона «Об адвокатуре и адвокатской деятельности в штате Сан-Андреас».
+
+Исполнитель: ${p.name}      Доверитель: [подпись]`],
+['Адвокатский запрос',`АДВОКАТСКИЙ ЗАПРОС № [номер]
 Кому: [организация / руководитель]
 От: частный адвокат ${p.name}, лицензия ${p.lic}
 Связь: ${p.tel}, ${p.mail}
@@ -563,33 +407,18 @@ const render=()=>{const p=prof();
 1. Видеофиксацию задержания [Имя Фамилия] от [дата, время], сотрудник [имя, жетон].
 2. [иные документы / сведения].
 
-Ответ — в течение одного календарного дня с момента получения (ч. 2 ст. 3.1). С момента получения запроса уничтожение запрошенных материалов не допускается. Неисполнение — ст. 16.10 УК.
+Ответ — в течение одного календарного дня с момента получения (ч. 2 ст. 3.1). С момента получения запроса уничтожать запрошенные материалы запрещено. Неисполнение — ст. 16.10 УК.
 
-Дата: [дата]   Подпись: ${p.name}`;
- $('#t_dog').textContent=`СОГЛАШЕНИЕ ОБ ОКАЗАНИИ ЮРИДИЧЕСКОЙ ПОМОЩИ № [номер]
-г. Лос-Сантос, [дата]
-
-Исполнитель (поверенный): частный адвокат ${p.name}, лицензия ${p.lic}.
-Доверитель: [Имя Фамилия], паспорт [номер], телефон [номер].
-
-1. Предмет поручения: [защита по делу / представление интересов в суде по иску № … / консультация].
-2. Вознаграждение: [сумма]$, оплата [до / после] оказания помощи [наличными / на счёт …]. Либо: помощь оказывается бесплатно.
-3. Срок действия: [до окончания дела / до даты].
-4. Ответственность адвоката: добросовестное исполнение поручения всеми законными средствами; соблюдение адвокатской тайны; [иное].
-5. Доверитель обязуется предоставлять правдивые сведения и материалы по делу.
-
-Основание: ст. 9–10 Закона «Об адвокатуре и адвокатской деятельности».
-
-Исполнитель: ${p.name}   Доверитель: [подпись]`;
- $('#t_zhal').textContent=`В Офис Генерального прокурора штата Сан-Андреас
+Дата: [дата]      Подпись: ${p.name}`],
+['Жалоба в прокуратуру',`В Офис Генерального прокурора штата Сан-Андреас
 ЖАЛОБА на действия сотрудника [организация]
 
 Заявитель: [Имя Фамилия доверителя], паспорт [номер]
 Представитель: частный адвокат ${p.name}, лицензия ${p.lic}, ${p.tel}, ${p.mail}
 Договор: [ссылка]
 
-Сотрудник: [имя, жетон / нашивка, организация]
-Дата и время: [дата, время]   Место: [место]
+Сотрудник: [имя, жетон, организация]
+Дата и время: [дата, время]      Место: [место]
 
 Обстоятельства: [что произошло по шагам].
 Нарушения: [например: не предоставлена видеофиксация — п. «в» ст. 23 ПК; задержание более 1 часа — ст. 20 ПК].
@@ -598,8 +427,8 @@ const render=()=>{const p=prof();
 Доказательства: [ссылки на видео с таймкодами].
 
 Основание: ст. 44–45 Процессуального кодекса.
-Дата: [дата]   Подпись: ${p.name}`;
- $('#t_isk').textContent=`Название темы: Исковое заявление № [следующий номер]
+Дата: [дата]      Подпись: ${p.name}`],
+['Исковое заявление',`Название темы: Исковое заявление № [следующий номер]
 
 В Федеральный суд штата Сан-Андреас
 Истец [Имя Фамилия]
@@ -610,15 +439,14 @@ const render=()=>{const p=prof();
 ЛИЧНЫЕ ДАННЫЕ
 Истец: [имя фамилия], паспорт [номер], телефон [номер], почта [адрес].
 Представитель истца: ${p.name}. Лицензия ${p.lic}. Документ о полномочиях: [ссылка на договор]. ${p.tel}, ${p.mail}.
-Ответчик: [имя / организация], [место работы и должность], [иное].
+Ответчик: [имя / организация], [место работы и должность].
 
 ОБСТОЯТЕЛЬСТВА ДЕЛА
-[Дата, время, место, действия ответчика, нарушенные права. Если оспаривается акт — ссылка.]
+[Дата, время, место, действия ответчика, нарушенные права.]
 
 ДОКАЗАТЕЛЬСТВА И ПРИЛОЖЕНИЯ
 1. Копия паспорта [ссылка].
 2. Доказательства [ссылки, для видео — таймкоды].
-3. Иные документы [при наличии].
 
 ПРАВОВАЯ ПОЗИЦИЯ И ТРЕБОВАНИЯ
 [Нормы и в чём нарушение. Денежные требования — с расчётом.]
@@ -626,9 +454,8 @@ const render=()=>{const p=prof();
 На основании изложенного прошу суд
 1. [Требование].
 2. [Требование].
-3. [Ходатайство об истребовании доказательств и т. п.].
-Подпись ${p.name}`;
- $('#t_hod').textContent=`В [Федеральный суд штата Сан-Андреас]
+Подпись ${p.name}`],
+['Ходатайство в суд',`В [Федеральный суд штата Сан-Андреас]
 По делу: [Исковое заявление № / уголовное дело №]
 От: ${p.name}, представитель / защитник [Имя Фамилия], лицензия ${p.lic}, ${p.tel}
 
@@ -637,24 +464,61 @@ const render=()=>{const p=prof();
 Обоснование: [зачем это нужно для дела].
 Основание: ст. 41–43 Процессуального кодекса.
 
-Дата: [дата]   Подпись: ${p.name}`;
+Дата: [дата]      Подпись: ${p.name}`]
+];
+const renderDocs=()=>{const p=me();
+ $('#v-doki').innerHTML=`<h2>Документы и справка</h2>
+<div class="card"><div class="in"><h3 style="margin-bottom:8px">Мои данные</h3><div class="prof">${PF.map(([k,l,ph])=>`<label>${l}<input data-pf="${k}" value="${esc(store.g('adv_'+k))}" placeholder="${ph}"></label>`).join('')}</div><p class="ref">Подставляются во все фразы и шаблоны. Хранятся только на этом устройстве.</p></div></div>
+<h3 style="margin:16px 0 8px">Шаблоны</h3>
+${TPL(p).map(([t,x],i)=>`<details class="card"><summary><span class="sum"><h3>${t}</h3></span></summary><div class="in"><pre id="tp${i}">${esc(x)}</pre><button class="btn" data-tp="${i}">Копировать</button></div></details>`).join('')}
+<h3 style="margin:16px 0 8px">Справка</h3>
+<details class="card"><summary><span class="sum"><h3>Сроки</h3><small>жалобы, иски, суд</small></span></summary><div class="in"><table>
+<tr><th>Что</th><th>Срок</th></tr>
+<tr><td>Иск на действия при задержании</td><td class="n">48 ч</td></tr>
+<tr><td>Обжалование действий госслужащего</td><td class="n">72 ч</td></tr>
+<tr><td>Ответ ОГП на жалобу</td><td class="n">1 день (до 3)</td></tr>
+<tr><td>Федеральный суд по жалобе</td><td class="n">3 дня</td></tr>
+<tr><td>Ответ на адвокатский запрос</td><td class="n">1 день</td></tr>
+<tr><td>Суд решает, принять ли иск</td><td class="n">72 ч</td></tr>
+<tr><td>Рассмотрение дела</td><td class="n">15 раб. дней</td></tr>
+<tr><td>Апелляция, кассация</td><td class="n">72 ч</td></tr>
+<tr><td>Ходатайства и свидетели к заседанию</td><td class="n">за 5 ч</td></tr></table>
+<p class="ref">${A('ПК','9','ПК ст. 9')}, ${A('ПК','45','ст. 45')}, ${A('О суд. системе','36','Закон о суд. системе ст. 36')}, ${A('О суд. системе','37','ст. 37')}</p></div></details>
+<details class="card"><summary><span class="sum"><h3>В суде</h3><small>порядок и как себя вести</small></span></summary><div class="in"><ol>
+<li>Проверка документов и полномочий представителя.</li><li>Вступительное слово судьи, права, отводы.</li><li>Ходатайства.</li><li>Присяга: «Клянусь говорить правду и ничего кроме правды».</li><li>Сначала говорит обвинение, потом защита. Подсудимого первой допрашивает защита.</li><li>Прения: обвинение → защита. Последняя реплика — за защитой.</li><li>Последнее слово подсудимого → решение (слушают стоя).</li></ol>
+<ul><li>Обращение: «Ваша Честь» или «Уважаемый суд». Говорить стоя.</li><li>Возражение: «Возражаю, Ваша Честь», затем основание. Нельзя во вступительном и заключительном слове.</li><li>Без маски и оружия. Приставы обыскивают всех.</li><li>Неуважение к суду — ${A('УК','16.1','УК ст. 16.1 ч. 4')}.</li></ul>
+<p>${A('Регламент суда','','Открыть регламент заседания')}</p></div></details>
+<details class="card"><summary><span class="sum"><h3>Лицензия</h3><small>налог, заморозка, аннулирование</small></span></summary><div class="in"><ul>
+<li>Действует, только если опубликована на портале штата.</li><li>Налог — 5 000$ в неделю.</li><li>Устроился на госслужбу — сообщи в коллегию за 24 ч, лицензия замораживается. Разморозка: переаттестация + 3 дня вне госслужбы.</li>
+<li>Аннулируют за нарушение закона об адвокатуре, заключение под стражу, провал переаттестации и <b>нарушение этики</b>: мат, неделовая одежда, пирсинг и тату на лице.</li>
+<li>Задержали тебя — сотрудник обязан вызвать ОГП.</li></ul>
+<p>${A('Об адвокатуре','6','Закон ст. 6')}, ${A('Об адвокатуре','7','ст. 7')}, ${A('Устав КА','','Устав коллегии')}</p></div></details>
+<details class="card"><summary><span class="sum"><h3>Права и запреты адвоката</h3></span></summary><div class="in">
+<p><b>Можно:</b> запрашивать документы и видео, опрашивать людей с их согласия, собирать доказательства, встречаться с клиентом наедине (до 3 раз в сутки, до часа), находиться на территории КПЗ круглосуточно.</p>
+<p><b>Нельзя:</b> брать незаконное поручение, идти против воли клиента, публично признавать его вину, разглашать сказанное им, <b>отказываться от принятой защиты</b>.</p>
+<p>${A('Об адвокатуре','3','Закон ст. 3')}, ${A('Об адвокатуре','5','ст. 5 — тайна')}</p></div></details>
+<p class="ref" style="margin-top:14px">Законы Blaine загружены с форума ${DB?esc(DB.v):''}. Перед важным делом сверяй текст на форуме — кнопка «Форум» в каждой статье.</p>`;
+ $$('[data-pf]').forEach(i=>i.addEventListener('change',()=>{store.s('adv_'+i.dataset.pf,i.value);renderAll(false)}));
 };
-render();
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.copy)copy($('#'+b.dataset.copy).textContent);
- if(b.dataset.txt)copy(b.parentElement.querySelector('span').textContent)});
 
-/* наверх */
-const tb=$('#top');addEventListener('scroll',()=>tb.classList.toggle('on',scrollY>700),{passive:true});
-tb.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-/* данные профиля: на ПК раскрыты, на телефоне свернуты если уже заполнены */
-if(innerWidth>600)$('#profbox').open=true;
-/* поиск */
-$('#q').addEventListener('input',()=>{const v=$('#q').value.trim().toLowerCase();let n=0;
- document.querySelectorAll('main .card').forEach(c=>{const hit=!v||c.textContent.toLowerCase().includes(v);c.classList.toggle('hide',!hit);if(hit)n++});
- document.querySelectorAll('main section').forEach(s=>{s.classList.toggle('hide',!!v&&!s.querySelector('.card:not(.hide)'))});
- const h=document.querySelector('.hero');h.classList.toggle('hide',!!v&&!h.textContent.toLowerCase().includes(v));
- $('#none').classList.toggle('hide',n>0);if(!n)$('#istochniki').classList.remove('hide')});
+/* ---------- общие события ---------- */
+document.addEventListener('click',e=>{
+ const lk=e.target.closest('[data-law]');if(lk){e.preventDefault();if(!DB){toast('Законы ещё грузятся');return}
+  const li=DB.laws.findIndex(l=>l.s===lk.dataset.law);if(li<0)return;const n=lk.dataset.n;const ai=n?DB.laws[li].a.findIndex(a=>a.n===n):null;openArt(li,ai>=0?ai:null);return}
+ const r=e.target.closest('[data-li]');if(r){openArt(+r.dataset.li,+r.dataset.ai);return}
+ const lo=e.target.closest('[data-law-open]');if(lo){openArt(+lo.dataset.lawOpen,null);return}
+ const cp=e.target.closest('.cp');if(cp){const box=cp.closest('.say,.q');copy(box.querySelector('p').textContent);return}
+ const tp=e.target.closest('[data-tp]');if(tp){copy($('#tp'+tp.dataset.tp).textContent);return}
+});
+const show=()=>{let v=location.hash.slice(1);if(!['vyzov','voprosy','zakony','doki'].includes(v))v='vyzov';
+ $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));store.s('adv_tab',v)};
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+const renderAll=(laws=true)=>{const n=store.g('adv_name');$('#who').textContent=n?n+(store.g('adv_lic')?' · '+store.g('adv_lic'):''):'';
+ const open=$$('#v-vyzov details').map(d=>d.open);renderCall();if(open.length)$$('#v-vyzov details').forEach((d,i)=>d.open=open[i]);
+ renderQ();if(laws)renderLaws();renderDocs()};
+if(!location.hash&&store.g('adv_tab'))history.replaceState(null,'','#'+store.g('adv_tab'));
+renderAll();show();
+fetch('laws.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d;FLAT=flat();renderLaws();renderDocs()}).catch(()=>{$('#v-zakony').innerHTML='<h2>Законы</h2><p class="empty">Не удалось загрузить законы. Проверь интернет и обнови страницу.</p>'});
 }
 </script>
 </body>
